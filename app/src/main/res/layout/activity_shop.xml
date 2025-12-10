@@ -167,65 +167,13 @@
     </ScrollView>
 
     <!-- Bottom Navigation Bar -->
-    <LinearLayout
+    <include
         android:id="@+id/bottomNav"
-        android:layout_width="0dp"
+        layout="@layout/layout_basebar"
+        android:layout_width="match_parent"
         android:layout_height="88dp"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:padding="8dp"
-        android:background="@drawable/background_main_bar_bg"
-        android:elevation="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <ImageButton
-            android:id="@+id/btnShop"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:src="@drawable/ic_shop1"
-            android:background="@drawable/background_bottom_icon_bg"
-            app:tint="@color/white"
-            android:contentDescription="@string/shop" />
-
-        <ImageButton
-            android:id="@+id/btnInvite"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:src="@drawable/ic_co_op1"
-            android:layout_marginStart="12dp"
-            android:background="@drawable/background_bottom_icon_bg"
-            android:contentDescription="@string/invite" />
-
-        <ImageButton
-            android:id="@+id/btnHomeStatus"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:src="@drawable/ic_home1"
-            android:background="@drawable/background_bottom_icon_bg"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="12dp"
-            app:tint="@color/white"
-            android:contentDescription="@string/home" />
-
-        <ImageButton
-            android:id="@+id/btnInventory"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:src="@drawable/ic_forms1"
-            android:background="@drawable/background_bottom_icon_bg"
-            android:contentDescription="@string/inventory" />
-
-        <ImageButton
-            android:id="@+id/btnSettings"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:src="@drawable/ic_settings1"
-            android:layout_marginStart="12dp"
-            android:background="@drawable/background_bottom_icon_bg"
-            android:contentDescription="@string/settings" />
-
-    </LinearLayout>
+        app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

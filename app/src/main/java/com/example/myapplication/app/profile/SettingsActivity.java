@@ -33,7 +33,7 @@ public class SettingsActivity extends BaseActivity {
         mAuth = FirebaseAuth.getInstance();
 
         bindViews();
-        initBaseNavigation();
+        setupNavbar();
         loadUserData();
 
         btnSaveProfile.setOnClickListener(v -> saveProfile());
@@ -41,7 +41,7 @@ public class SettingsActivity extends BaseActivity {
     }
 
     @Override
-    protected int getCurrentNavItemId() { return R.id.btnSettings; }
+    protected int getNavId() { return R.id.btnSettings; }
 
     private void bindViews() {
         tvEmailSettings = findViewById(R.id.tvEmailSettings);
@@ -56,9 +56,9 @@ public class SettingsActivity extends BaseActivity {
 
         tvEmailSettings.setText(user.getEmail() != null ? user.getEmail() : "Unknown");
 
-        FirestoreHelper.loadCurrentUser(new FirestoreHelper.UserDocCallback() {
+        FirestoreHelper.loadCurrentUser(new FirestoreHelper.UserDataCallback() {
             @Override
-            public void onSuccess(DocumentSnapshot snap) {
+            public void onComplete(DocumentSnapshot snap) {
                 AppUser u = AppUser.fromSnapshot(snap);
                 if (u.username != null) etEditUsername.setText(u.username);
             }
@@ -71,27 +71,24 @@ public class SettingsActivity extends BaseActivity {
     }
 
     private void saveProfile() {
-        String newName = etEditUsername.getText() != null ? etEditUsername.getText().toString().trim() : "";
+        String newName = etEditUsername.getText().toString().trim();
+
+// 2. اتأكد إنه مش فاضي (دي كانت وظيفة updateUsername القديمة)
         if (newName.isEmpty()) {
-            etEditUsername.setError("Enter a display name");
-            etEditUsername.requestFocus();
+            etEditUsername.setError("Name cannot be empty");
             return;
         }
 
-        btnSaveProfile.setEnabled(false);
-        btnSaveProfile.setText("Saving...");
-
-        FirestoreHelper.updateUsername(newName, new FirestoreHelper.SimpleCallback() {
+// 3. استخدم الجوكر (updateUserField) وحدد إننا هنغير الـ "username"
+        FirestoreHelper.updateUserField("username", newName, new FirestoreHelper.SimpleCallback() {
             @Override
-            public void onSuccess() {
-                Toast.makeText(SettingsActivity.this, "Profile updated", Toast.LENGTH_SHORT).show();
-                resetSaveButton();
+            public void onComplete() {
+                Toast.makeText(SettingsActivity.this, "Username updated!", Toast.LENGTH_SHORT).show();
             }
 
             @Override
-            public void onError(String msg) {
-                Toast.makeText(SettingsActivity.this, "Failed: " + msg, Toast.LENGTH_SHORT).show();
-                resetSaveButton();
+            public void onError(String message) {
+                Toast.makeText(SettingsActivity.this, "Error: " + message, Toast.LENGTH_SHORT).show();
             }
         });
     }

@@ -207,7 +207,7 @@
             android:layout_marginBottom="12dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_forms1" app:tint="#F44336" android:layout_marginEnd="8dp"/>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/bar_ic_inventory" app:tint="#F44336" android:layout_marginEnd="8dp"/>
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Gym" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
                     <TextView android:id="@+id/tvGymTimeCard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0h 0m" android:textColor="@color/white"/>
                 </LinearLayout>
@@ -233,7 +233,7 @@
             android:layout_marginBottom="12dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_forms1" app:tint="#FFEB3B" android:layout_marginEnd="8dp"/>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/bar_ic_inventory" app:tint="#FFEB3B" android:layout_marginEnd="8dp"/>
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Study" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
                     <TextView android:id="@+id/tvStudyTimeCard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0h 0m" android:textColor="@color/white"/>
                 </LinearLayout>
@@ -259,7 +259,7 @@
             android:layout_marginBottom="12dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_forms1" app:tint="#2196F3" android:layout_marginEnd="8dp"/>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/bar_ic_inventory" app:tint="#2196F3" android:layout_marginEnd="8dp"/>
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Bedroom" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
                     <TextView android:id="@+id/tvBedroomTimeCard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0h 0m" android:textColor="@color/white"/>
                 </LinearLayout>

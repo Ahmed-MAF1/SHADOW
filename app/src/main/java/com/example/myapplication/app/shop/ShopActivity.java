@@ -49,13 +49,13 @@ public class ShopActivity extends BaseActivity {
         setContentView(R.layout.activity_shop);
 
         bindViews();
-        initBaseNavigation();
+        setupNavbar();
         initItems();
         loadUserData();
     }
 
     @Override
-    protected int getCurrentNavItemId() { return R.id.btnShop; }
+    protected int getNavId() { return R.id.btnShop; }
 
     private void bindViews() {
         rowBackground = findViewById(R.id.rowBackground);
@@ -79,9 +79,9 @@ public class ShopActivity extends BaseActivity {
         }
 
         tvShop.setText("Loading Coins...");
-        FirestoreHelper.loadCurrentUser(new FirestoreHelper.UserDocCallback() {
+        FirestoreHelper.loadCurrentUser(new FirestoreHelper.UserDataCallback() {
             @Override
-            public void onSuccess(DocumentSnapshot s) {
+            public void onComplete(DocumentSnapshot s) {
                 AppUser u = AppUser.fromSnapshot(s);
                 currentCoins = u.coins;
                 ownedItemsList = (u.ownedItems != null) ? u.ownedItems : new ArrayList<>();
@@ -121,7 +121,7 @@ public class ShopActivity extends BaseActivity {
         img.setLayoutParams(lp);
         img.setScaleType(ImageView.ScaleType.CENTER_CROP);
         img.setImageResource(item.resId);
-        img.setBackgroundResource(R.drawable.background_bottom_icon_bg);
+        img.setBackgroundResource(R.drawable.bar_bottom_background);
         img.setPadding(pad, pad, pad, pad);
 
         img.setOnClickListener(v -> tryBuyItem(item, v));
@@ -155,7 +155,7 @@ public class ShopActivity extends BaseActivity {
 
         FirestoreHelper.updateUserFields(updates, new FirestoreHelper.SimpleCallback() {
             @Override
-            public void onSuccess() {
+            public void onComplete() {
                 UIHelper.showToast(ShopActivity.this, "Purchased!");
                 currentCoins -= item.price;
                 tvShop.setText("Shop (Coins: " + currentCoins + ")");

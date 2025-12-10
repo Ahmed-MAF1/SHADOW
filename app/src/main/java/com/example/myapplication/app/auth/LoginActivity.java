@@ -20,7 +20,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private TextInputEditText etEmail, etPassword;
     private Button btnLogin;
-    private TextView tvCreateAccount, tvForgotPassword;
+    private TextView tvCreateAccount;
     private FirebaseAuth mAuth;
 
     @Override
@@ -45,7 +45,6 @@ public class LoginActivity extends AppCompatActivity {
         etPassword      = findViewById(R.id.etPassword);
         btnLogin        = findViewById(R.id.btnLogin);
         tvCreateAccount = findViewById(R.id.tvCreate);
-        tvForgotPassword= findViewById(R.id.tvForgot);
     }
 
     private void setupListeners() {
@@ -53,9 +52,6 @@ public class LoginActivity extends AppCompatActivity {
 
         tvCreateAccount.setOnClickListener(v ->
                 startActivity(new Intent(this, CreateAccountActivity.class)));
-
-        tvForgotPassword.setOnClickListener(v ->
-                Toast.makeText(this, "Reset password flow", Toast.LENGTH_SHORT).show());
     }
 
     private void attemptLogin() {

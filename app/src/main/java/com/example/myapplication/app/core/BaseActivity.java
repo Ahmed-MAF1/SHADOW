@@ -1,5 +1,4 @@
 package com.example.myapplication.app.core;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MotionEvent;
@@ -13,14 +12,13 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.myapplication.R;
-import com.example.myapplication.app.coop.InventoryActivity;
-import com.example.myapplication.app.shop.InviteActivity;
+import com.example.myapplication.app.coop.InviteActivity;
 import com.example.myapplication.app.home.MainActivity;
 import com.example.myapplication.app.profile.SettingsActivity;
+import com.example.myapplication.app.shop.InventoryActivity;
 import com.example.myapplication.app.shop.ShopActivity;
 
 public abstract class BaseActivity extends AppCompatActivity {
-
     protected ImageButton btnShop, btnInvite, btnInventory, btnSettings, btnHomeStatus;
     protected Animation animUp, animDown;
 
@@ -29,47 +27,52 @@ public abstract class BaseActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
     }
 
-    /** Call this after setContentView() */
-    protected void initBaseNavigation() {
-        btnShop       = findViewById(R.id.btnShop);
-        btnInvite     = findViewById(R.id.btnInvite);
-        btnInventory  = findViewById(R.id.btnInventory);
-        btnSettings   = findViewById(R.id.btnSettings);
-        btnHomeStatus = findViewById(R.id.btnHomeStatus);
+    protected void setupNavbar() {
+        btnShop =findViewById(R.id.btnShop);
+        btnInvite=findViewById(R.id.btnInvite);
+        btnInventory=findViewById(R.id.btnInventory);
+        btnSettings=findViewById(R.id.btnSettings);
+        btnHomeStatus=findViewById(R.id.btnHomeStatus);
 
         animUp   = AnimationUtils.loadAnimation(this, R.anim.scale_up);
         animDown = AnimationUtils.loadAnimation(this, R.anim.scale_down);
 
         setupBottomNav();
-        applyBounce(btnShop);
-        applyBounce(btnInvite);
-        applyBounce(btnInventory);
-        applyBounce(btnSettings);
-        applyBounce(btnHomeStatus);
+
+        applyUpDown(btnShop);
+        applyUpDown(btnInvite);
+        applyUpDown(btnInventory);
+        applyUpDown(btnSettings);
+        applyUpDown(btnHomeStatus);
     }
 
-    /** Navigation logic */
     private void setupBottomNav() {
-        View.OnClickListener nav = v -> {
-            if (shouldBlockNavigation()) {
-                String msg = getNavigationBlockedMessage();
+        View.OnClickListener nav = view -> {
+            int id = view.getId();
+
+            if (isNavLocked()) {
+                String msg = getNavErrorMessage();
                 if (msg != null && !msg.isEmpty())
                     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            if (v.getId() == getCurrentNavItemId()) return;
+            if (view.getId() == getNavId()) return;
 
             Class<?> target = null;
-            int id = v.getId();
-
-            if (id == R.id.btnShop)          target = ShopActivity.class;
-            else if (id == R.id.btnInvite)   target = InviteActivity.class;
-            else if (id == R.id.btnInventory)target = InventoryActivity.class;
-            else if (id == R.id.btnSettings) target = SettingsActivity.class;
+            if (id == R.id.btnShop)            target = ShopActivity.class;
+            else if (id == R.id.btnInvite)     target = InviteActivity.class;
+            else if (id == R.id.btnInventory)  target = InventoryActivity.class;
+            else if (id == R.id.btnSettings)   target = SettingsActivity.class;
             else if (id == R.id.btnHomeStatus) target = MainActivity.class;
 
-            if (target != null) startActivity(new Intent(this, target));
+            if (target != null) {
+                Intent taxi = new Intent(this, target);
+                taxi.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+                startActivity(taxi);
+                // off Anim in out
+                overridePendingTransition(0, 0);
+            }
         };
 
         setClick(btnShop, nav);
@@ -83,23 +86,19 @@ public abstract class BaseActivity extends AppCompatActivity {
         if (btn != null) btn.setOnClickListener(l);
     }
 
-    /** Bounce animation */
-    private void applyBounce(ImageButton btn) {
+    private void applyUpDown(ImageButton btn) {
         if (btn == null) return;
-
-        btn.setOnTouchListener((v, e) -> {
-            if (e.getAction() == MotionEvent.ACTION_DOWN) v.startAnimation(animUp);
-            else if (e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_CANCEL)
-                v.startAnimation(animDown);
+        btn.setOnTouchListener((view, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_DOWN) view.startAnimation(animUp);
+            else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL)
+                view.startAnimation(animDown);
             return false;
         });
     }
 
-    /** Child classes override these */
-    protected abstract int getCurrentNavItemId();
-
-    protected boolean shouldBlockNavigation() { return false; }
+    protected boolean isNavLocked() { return false; }
 
     @Nullable
-    protected String getNavigationBlockedMessage() { return null; }
+    protected String getNavErrorMessage() { return null; }
+    protected abstract int getNavId();
 }

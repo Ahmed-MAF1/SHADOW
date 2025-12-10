@@ -24,21 +24,23 @@
             android:textStyle="bold"
             android:layout_marginBottom="20dp"/>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPauseResume"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Pause ⏸️"
             android:backgroundTint="#FF9800"
             android:textColor="@color/white"
+            app:cornerRadius="12dp"
             android:layout_marginBottom="12dp"/>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGiveUp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Give Up (No Coins)"
             android:backgroundTint="#F44336"
+            app:cornerRadius="12dp"
             android:textColor="@color/white"/>
 
         <TextView

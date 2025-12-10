@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottomNav"
+    android:layout_width="match_parent"
+    android:layout_height="88dp"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:padding="8dp"
+    android:background="@drawable/bar_background">
+
+    <ImageButton
+        android:id="@+id/btnShop"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@drawable/bar_ic_shop"
+        android:background="@drawable/bar_bottom_background"
+        android:contentDescription="Shop" />
+
+    <ImageButton
+        android:id="@+id/btnInvite"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@drawable/bar_ic_invite"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bar_bottom_background"
+        android:contentDescription="Invite"/>
+
+    <ImageButton
+        android:id="@+id/btnHomeStatus"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:src="@drawable/bar_ic_home"
+        android:background="@drawable/bar_bottom_background"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:contentDescription="Home"/>
+
+    <ImageButton
+        android:id="@+id/btnInventory"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@drawable/bar_ic_inventory"
+        android:background="@drawable/bar_bottom_background"
+        android:contentDescription="Inventory"/>
+    <ImageButton
+        android:id="@+id/btnSettings"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@drawable/bar_ic_settings"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bar_bottom_background"
+        android:contentDescription="Settings"/>
+</LinearLayout>

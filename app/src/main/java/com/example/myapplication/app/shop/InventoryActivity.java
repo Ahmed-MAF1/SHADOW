@@ -1,4 +1,4 @@
-package com.example.myapplication.app.coop;
+package com.example.myapplication.app.shop;
 
 import android.os.Bundle;
 import android.widget.ImageView;
@@ -46,13 +46,13 @@ public class InventoryActivity extends BaseActivity {
         setContentView(R.layout.activity_inventory);
 
         bindViews();
-        initBaseNavigation();
+        setupNavbar();
         initItems();
         loadInventory();
     }
 
     @Override
-    protected int getCurrentNavItemId() { return R.id.btnInventory; }
+    protected int getNavId() { return R.id.btnInventory; }
 
     private void bindViews() {
         rowInvBase    = findViewById(R.id.rowInvBase);
@@ -85,9 +85,9 @@ public class InventoryActivity extends BaseActivity {
 
         tvInv.setText("Loading...");
 
-        FirestoreHelper.loadCurrentUser(new FirestoreHelper.UserDocCallback() {
+        FirestoreHelper.loadCurrentUser(new FirestoreHelper.UserDataCallback() {
             @Override
-            public void onSuccess(DocumentSnapshot snap) {
+            public void onComplete(DocumentSnapshot snap) {
                 AppUser user = AppUser.fromSnapshot(snap);
                 ownedItemsList = (user.ownedItems != null) ? user.ownedItems : new ArrayList<>();
                 tvInv.setText("Inventory");
@@ -126,7 +126,7 @@ public class InventoryActivity extends BaseActivity {
 
         img.setLayoutParams(lp);
         img.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        img.setBackgroundResource(R.drawable.background_bottom_icon_bg);
+        img.setBackgroundResource(R.drawable.bar_bottom_background);
         img.setPadding(pad, pad, pad, pad);
         img.setImageResource(item.resId);
 
@@ -148,7 +148,7 @@ public class InventoryActivity extends BaseActivity {
         String field = "current_bg_" + item.room;
 
         FirestoreHelper.updateUserField(field, item.id, new FirestoreHelper.SimpleCallback() {
-            @Override public void onSuccess() {
+            @Override public void onComplete() {
                 UIHelper.showToast(InventoryActivity.this, "Applied: " + item.id);
             }
             @Override public void onError(String msg) {

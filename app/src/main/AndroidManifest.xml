@@ -20,8 +20,8 @@
             </intent-filter>
         </activity>
         <activity android:name=".app.shop.ShopActivity" />
-        <activity android:name=".app.shop.InviteActivity" />
-        <activity android:name=".app.coop.InventoryActivity" />
+        <activity android:name=".app.coop.InviteActivity" />
+        <activity android:name=".app.shop.InventoryActivity" />
         <activity android:name=".app.profile.SettingsActivity" />
         <activity android:name=".app.profile.ProfileActivity" />
 
