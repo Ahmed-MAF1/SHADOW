@@ -6,7 +6,7 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView; // رجعنا دي عشان الخلفية
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -18,20 +18,19 @@ import com.example.myapplication.app.core.AppUser;
 import com.example.myapplication.app.core.BaseActivity;
 import com.example.myapplication.app.core.FirestoreHelper;
 import com.example.myapplication.app.core.GameTimerManager;
+import com.example.myapplication.app.profile.ProfileActivity;
 import com.google.android.material.button.MaterialButton;
 
 public class MainActivity extends BaseActivity {
-
-    // ثوابت الغرف
     private static final String ROOM_GYM = "gym", ROOM_STUDY = "study", ROOM_BEDROOM = "bedroom";
-
-    // المتغيرات
     private TextView tvTimer, tvCoins, tvUsername;
-    private View timerOverlay, btnChangeRoom; // زرار تغيير الغرفة
+    private View timerOverlay, btnChangeRoom;
     private MaterialButton btnMainTimer;
-    private ImageView imgRoomBg; // صورة الخلفية
+    private ImageView imgRoomBg;
+    private View btnGoProfile;
 
-    private String currentRoom = ROOM_GYM; // الغرفة الحالية
+    private String currentRoom = ROOM_GYM;
+    private GameTimerManager.TimerListener timerListener;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -44,9 +43,10 @@ public class MainActivity extends BaseActivity {
         }
 
         initViews();
+        initTimerListener();
         setupListeners();
-        syncWithTimerManager(); // ربط التايمر لو شغال
-        listenToUserUpdates();  // مراقبة الداتابيز (فلوس + غرفة)
+        syncWithTimerManager();
+        listenToUserUpdates();
     }
 
     private void initViews() {
@@ -55,16 +55,15 @@ public class MainActivity extends BaseActivity {
         tvUsername = findViewById(R.id.tvUsername);
         timerOverlay = findViewById(R.id.timerOverlay);
         btnMainTimer = findViewById(R.id.btnMainTimer);
-
-        // رجعنا دول
         btnChangeRoom = findViewById(R.id.btnChangeRoom);
         imgRoomBg = findViewById(R.id.imgRoomBg);
+        btnGoProfile = findViewById(R.id.btnGoProfile);
 
         setupNavbar();
     }
 
     private void setupListeners() {
-        // 1. زرار التايمر الرئيسي
+        // 1. Main Timer Button
         btnMainTimer.setOnClickListener(v -> {
             if (GameTimerManager.getInstance().isTimerRunning()) {
                 showGiveUpDialog();
@@ -73,18 +72,23 @@ public class MainActivity extends BaseActivity {
             }
         });
 
-        // 2. زرار تغيير الغرفة (رجعناه)
+        // 2. Change Room Button
         btnChangeRoom.setOnClickListener(v -> {
-            // ممنوع تغيير الغرفة والتايمر شغال
+            // Cannot change room if timer is running
             if (GameTimerManager.getInstance().isTimerRunning()) {
-                Toast.makeText(this, "خلص وقت التركيز الأول قبل ما تغير الغرفة!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Finish your focus session before changing the room!", Toast.LENGTH_SHORT).show();
             } else {
                 showRoomSelectionDialog();
             }
         });
+        if (btnGoProfile != null) {
+            btnGoProfile.setOnClickListener(v -> {
+                startActivity(new Intent(this, ProfileActivity.class));
+            });
+        }
     }
 
-    // === مراقبة البيانات ===
+    // === Data Observation ===
     private void listenToUserUpdates() {
         FirestoreHelper.getUserDoc().addSnapshotListener((snapshot, e) -> {
             if (e == null && snapshot != null && snapshot.exists()) {
@@ -93,7 +97,7 @@ public class MainActivity extends BaseActivity {
                     tvCoins.setText(String.valueOf(user.coins));
                     tvUsername.setText(user.username);
 
-                    // تحديث الغرفة لو اتغيرت من جهاز تاني
+                    // Update room if changed from another device
                     if (user.currentRoom != null && !user.currentRoom.equals(currentRoom)) {
                         currentRoom = user.currentRoom;
                         updateRoomBackground();
@@ -101,13 +105,13 @@ public class MainActivity extends BaseActivity {
                 }
             }
         });
-        // تحديث الخلفية أول ما نفتح
+        // Initial background update
         updateRoomBackground();
     }
 
-    // === دوال التايمر (Timer Logic) ===
-    private void syncWithTimerManager() {
-        GameTimerManager.getInstance().setListener(new GameTimerManager.TimerListener() {
+    // === Timer Listener Initialization (NEW) ===
+    private void initTimerListener() {
+        timerListener = new GameTimerManager.TimerListener() {
             @Override
             public void onTick(String timeText) {
                 updateUI_Running();
@@ -117,18 +121,37 @@ public class MainActivity extends BaseActivity {
             @Override
             public void onFinish(int reward) {
                 updateUI_Stopped();
+                long minutesToAdd;
+                if (reward == 5) minutesToAdd = 10;
+                else if (reward == 12) minutesToAdd = 25;
+                else if (reward == 22) minutesToAdd = 45;
+                else if (reward == 30) minutesToAdd = 60;
+                else minutesToAdd = 0;
+
+                long msToAdd = minutesToAdd * 60 * 1000L;
                 FirestoreHelper.incrementUserField("coins", reward, null);
-                // بنزود وقت التركيز للغرفة الحالية عشان الإحصائيات
-                FirestoreHelper.incrementUserField("time_" + currentRoom, reward, null); // ممكن تبعت الوقت الحقيقي هنا لو حابب
-                Toast.makeText(MainActivity.this, "عاش! كسبت " + reward + " نقطة", Toast.LENGTH_LONG).show();
+                FirestoreHelper.updateDailyStats(
+                        currentRoom,
+                        msToAdd,
+                        0,
+                        MainActivity.this,
+                        null // SimpleCallback
+                );
+                Toast.makeText(MainActivity.this, "Great job! You earned " + reward + " points!", Toast.LENGTH_LONG).show();
             }
-        });
+        };
+    }
+
+    // === Timer Synchronization ===
+    private void syncWithTimerManager() {
+        // Use the initialized listener object
+        GameTimerManager.getInstance().setListener(timerListener);
 
         if (GameTimerManager.getInstance().isTimerRunning()) updateUI_Running();
         else updateUI_Stopped();
     }
 
-    // === DIALOGS: اختيار الوقت ===
+    // === DIALOGS: Time Selection ===
     private void showTimeSelectionDialog() {
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.layout_timer_setup);
@@ -139,7 +162,7 @@ public class MainActivity extends BaseActivity {
                 dialog.findViewById(R.id.btnTime45), dialog.findViewById(R.id.btnTime60)
         };
         int[] minutes = {10, 25, 45, 60};
-        int[] rewards = {5, 12, 22, 30}; // أرقامك الجديدة
+        int[] rewards = {5, 12, 22, 30};
         final int[] selection = {-1};
 
         for (int i = 0; i < buttons.length; i++) {
@@ -150,23 +173,23 @@ public class MainActivity extends BaseActivity {
                 selection[0] = idx;
             });
         }
+
         View btnDismiss = dialog.findViewById(R.id.tvDismiss);
-        btnDismiss.setOnClickListener(v -> {
-            dialog.dismiss();
-        });
+        btnDismiss.setOnClickListener(v -> dialog.dismiss());
 
         dialog.findViewById(R.id.btnStartCustom).setOnClickListener(v -> {
             if (selection[0] != -1) {
                 long duration = minutes[selection[0]] * 60 * 1000L;
-                GameTimerManager.getInstance().startTimer(duration, rewards[selection[0]], false, null);
-                syncWithTimerManager();
+                int reward = rewards[selection[0]];
+                GameTimerManager.getInstance().startTimer(duration, reward, false, timerListener);
+
                 dialog.dismiss();
             }
         });
         dialog.show();
     }
 
-    // === DIALOGS: تغيير الغرفة (ده اللي كان ناقص) ===
+    // === DIALOGS: Change Room ===
     private void showRoomSelectionDialog() {
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.dialog_change_room);
@@ -178,7 +201,7 @@ public class MainActivity extends BaseActivity {
             else if (id == R.id.btnGoStudy) currentRoom = ROOM_STUDY;
             else if (id == R.id.btnGoBedroom) currentRoom = ROOM_BEDROOM;
 
-            // تحديث الداتابيز والخلفية
+            // Update database and background
             FirestoreHelper.updateUserField("currentRoom", currentRoom, null);
             updateRoomBackground();
             dialog.dismiss();
@@ -198,6 +221,7 @@ public class MainActivity extends BaseActivity {
         else if (ROOM_BEDROOM.equals(currentRoom)) resId = R.drawable.bg_bedroom;
         imgRoomBg.setImageResource(resId);
     }
+
     // === UI helpers ===
     private void showGiveUpDialog() {
         Dialog dialog = new Dialog(this);
@@ -205,40 +229,42 @@ public class MainActivity extends BaseActivity {
         dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
 
         TextView tvTitle = dialog.findViewById(R.id.tvControlTitle);
-        MaterialButton btnPauseResume = dialog.findViewById(R.id.btnPauseResume); // الزرار الجديد
+        MaterialButton btnPauseResume = dialog.findViewById(R.id.btnPauseResume);
 
         boolean isPaused = GameTimerManager.getInstance().isPaused();
 
-        // تغيير النص حسب الحالة
+        // Change text based on state
         if (isPaused) {
-            tvTitle.setText("المؤقت متوقف");
-            btnPauseResume.setText("استكمال ▶️");
-            btnPauseResume.setBackgroundColor(getResources().getColor(R.color.accent_green)); // أخضر
+            tvTitle.setText("Timer Paused");
+            btnPauseResume.setText("Resume ▶️");
+            btnPauseResume.setBackgroundColor(getResources().getColor(R.color.accent_green));
         } else {
-            tvTitle.setText("جلسة نشطة");
-            btnPauseResume.setText("توقف مؤقت ⏸️");
-            btnPauseResume.setBackgroundColor(Color.parseColor("#FF9800")); // برتقالي
+            tvTitle.setText("Active Session");
+            btnPauseResume.setText("Pause ⏸️");
+            btnPauseResume.setBackgroundColor(Color.parseColor("#FF9800")); // Orange
         }
 
-        // لو ضغط على زرار Pause/Resume
+        // Pause/Resume Button Logic
         btnPauseResume.setOnClickListener(v -> {
             if (GameTimerManager.getInstance().isPaused()) {
                 GameTimerManager.getInstance().resumeTimer();
-                Toast.makeText(this, "تم الاستكمال", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Resumed", Toast.LENGTH_SHORT).show();
             } else {
                 GameTimerManager.getInstance().pauseTimer();
-                Toast.makeText(this, "تم الإيقاف المؤقت", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Paused", Toast.LENGTH_SHORT).show();
             }
             dialog.dismiss();
         });
 
-        // زرار الاستسلام (زي ما هو)
+        // Give Up Button Logic
         dialog.findViewById(R.id.btnGiveUp).setOnClickListener(v -> {
             GameTimerManager.getInstance().stopTimer();
             updateUI_Stopped();
-            Toast.makeText(this, "تم الإلغاء", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Session Canceled", Toast.LENGTH_SHORT).show();
             dialog.dismiss();
         });
+
+        dialog.findViewById(R.id.tvDismiss).setOnClickListener(v -> dialog.dismiss()); // Make close menu work
 
         dialog.show();
     }
@@ -246,14 +272,14 @@ public class MainActivity extends BaseActivity {
     private void updateUI_Running() {
         timerOverlay.setVisibility(View.VISIBLE);
         tvTimer.setVisibility(View.VISIBLE);
-        btnMainTimer.setText("استسلام");
+        btnMainTimer.setText("Give Up");
         btnMainTimer.setBackgroundColor(Color.RED);
     }
 
     private void updateUI_Stopped() {
         timerOverlay.setVisibility(View.GONE);
         tvTimer.setVisibility(View.GONE);
-        btnMainTimer.setText("بدء التركيز");
+        btnMainTimer.setText("Start Focus");
         btnMainTimer.setBackgroundColor(getResources().getColor(R.color.accent_green));
     }
 

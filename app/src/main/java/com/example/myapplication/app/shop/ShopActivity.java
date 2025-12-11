@@ -112,7 +112,7 @@ public class ShopActivity extends BaseActivity {
         if (parent == null) return;
 
         int size = UIHelper.dpToPx(this, 80);
-        int pad  = UIHelper.dpToPx(this, 4);
+        int pad  = UIHelper.dpToPx(this, 14);
 
         ImageView img = new ImageView(this);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
@@ -121,7 +121,7 @@ public class ShopActivity extends BaseActivity {
         img.setLayoutParams(lp);
         img.setScaleType(ImageView.ScaleType.CENTER_CROP);
         img.setImageResource(item.resId);
-        img.setBackgroundResource(R.drawable.bar_bottom_background);
+        img.setBackgroundResource(R.drawable.background_section);
         img.setPadding(pad, pad, pad, pad);
 
         img.setOnClickListener(v -> tryBuyItem(item, v));

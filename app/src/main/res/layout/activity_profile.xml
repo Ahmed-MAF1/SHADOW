@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="32dp">
 
             <ImageButton
                 android:id="@+id/btnBack"
@@ -30,14 +30,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Statistics"
+                android:text="My Profile"
                 android:textColor="@color/white"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:gravity="center"/>
 
             <ImageView
-                android:id="@+id/imgProfileSmall"
+                android:id="@+id/imgProfile"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:src="@drawable/profile_pic"
@@ -49,232 +49,98 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="24dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingBottom="32dp"
             android:background="@drawable/background_section"
-            android:padding="4dp">
+            android:paddingTop="24dp"
+            android:paddingHorizontal="16dp"
+            android:layout_marginBottom="24dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnTabToday"
-                android:layout_width="0dp"
+            <ImageView
+                android:id="@+id/imgProfileLarge"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/profile_pic"
+                android:scaleType="centerCrop"
+                android:background="@drawable/profile_circle_bg"
+                android:clipToOutline="true"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:id="@+id/tvUsername"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Today"
-                android:textColor="@color/black"
-                app:backgroundTint="@color/accent_green"
-                app:cornerRadius="8dp"
+                android:text="Loading User..."
+                android:textColor="@color/white"
+                android:textSize="24sp"
                 android:textStyle="bold"
-                android:insetTop="0dp" android:insetBottom="0dp"
-                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
+                android:layout_marginBottom="4dp"/>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnTabWeek"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/tvEmail"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Week"
+                android:text="email@example.com"
                 android:textColor="#BFCAD6"
-                app:backgroundTint="@android:color/transparent"
-                app:cornerRadius="8dp"
-                android:insetTop="0dp" android:insetBottom="0dp"
-                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnTabMonth"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Month"
-                android:textColor="#BFCAD6"
-                app:backgroundTint="@android:color/transparent"
-                app:cornerRadius="8dp"
-                android:insetTop="0dp" android:insetBottom="0dp"
-                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
+                android:textSize="14sp"/>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Today's Total Focus"
+                android:textColor="#BFCAD6"
+                android:textSize="14sp"/>
 
             <TextView
                 android:id="@+id/tvTotalTimeBig"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0h 0m"
-                android:textColor="@color/white"
+                android:textColor="@color/accent_green"
                 android:textSize="36sp"
                 android:textStyle="bold"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Total Focus Time"
-                android:textColor="#BFCAD6"
-                android:textSize="14sp"
-                android:layout_marginBottom="16dp"/>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:id="@+id/tvGymTimeSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0m" android:textColor="@color/white" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Gym" android:textColor="#BFCAD6" android:textSize="12sp"/>
-                </LinearLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:id="@+id/tvStudyTimeSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0m" android:textColor="@color/white" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Study" android:textColor="#BFCAD6" android:textSize="12sp"/>
-                </LinearLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                    <TextView android:id="@+id/tvBedroomTimeSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0m" android:textColor="@color/white" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bedroom" android:textColor="#BFCAD6" android:textSize="12sp"/>
-                </LinearLayout>
-            </LinearLayout>
         </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Last 7 Days"
+            android:text="Focus Time Breakdown (Today)"
             android:textColor="@color/white"
-            android:textStyle="bold"
-            android:layout_marginBottom="12dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:orientation="horizontal"
-            android:gravity="bottom"
-            android:background="@drawable/background_section"
-            android:padding="12dp"
-            android:layout_marginBottom="24dp">
-
-            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="bottom|center">
-                <View android:id="@+id/bar1" android:layout_width="12dp" android:layout_height="0dp" android:layout_weight="0.1" android:background="#2B2F3A" android:backgroundTint="#673AB7"/>
-                <TextView android:id="@+id/lbl1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="S" android:textColor="#777" android:textSize="10sp" android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="bottom|center">
-                <View android:id="@+id/bar2" android:layout_width="12dp" android:layout_height="0dp" android:layout_weight="0.2" android:background="#2B2F3A" android:backgroundTint="#673AB7"/>
-                <TextView android:id="@+id/lbl2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="M" android:textColor="#777" android:textSize="10sp" android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="bottom|center">
-                <View android:id="@+id/bar3" android:layout_width="12dp" android:layout_height="0dp" android:layout_weight="0.4" android:background="#2B2F3A" android:backgroundTint="#673AB7"/>
-                <TextView android:id="@+id/lbl3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="T" android:textColor="#777" android:textSize="10sp" android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="bottom|center">
-                <View android:id="@+id/bar4" android:layout_width="12dp" android:layout_height="0dp" android:layout_weight="0.3" android:background="#2B2F3A" android:backgroundTint="#673AB7"/>
-                <TextView android:id="@+id/lbl4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="W" android:textColor="#777" android:textSize="10sp" android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="bottom|center">
-                <View android:id="@+id/bar5" android:layout_width="12dp" android:layout_height="0dp" android:layout_weight="0.5" android:background="#2B2F3A" android:backgroundTint="#673AB7"/>
-                <TextView android:id="@+id/lbl5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="T" android:textColor="#777" android:textSize="10sp" android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="bottom|center">
-                <View android:id="@+id/bar6" android:layout_width="12dp" android:layout_height="0dp" android:layout_weight="0.8" android:background="#2B2F3A" android:backgroundTint="#673AB7"/>
-                <TextView android:id="@+id/lbl6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="F" android:textColor="#777" android:textSize="10sp" android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="bottom|center">
-                <View android:id="@+id/bar7" android:layout_width="12dp" android:layout_height="0dp" android:layout_weight="0.6" android:background="#2B2F3A" android:backgroundTint="#4CAF50"/>
-                <TextView android:id="@+id/lbl7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Today" android:textColor="#fff" android:textSize="10sp" android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Activities"
-            android:textColor="@color/white"
-            android:textSize="18sp"
             android:textStyle="bold"
             android:layout_marginBottom="16dp"/>
 
-        <androidx.cardview.widget.CardView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/card_overlay"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp"
-            android:layout_marginBottom="12dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/bar_ic_inventory" app:tint="#F44336" android:layout_marginEnd="8dp"/>
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Gym" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
-                    <TextView android:id="@+id/tvGymTimeCard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0h 0m" android:textColor="@color/white"/>
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="bottom" android:layout_marginTop="8dp">
-                    <View android:layout_width="0dp" android:layout_height="20dp" android:layout_weight="1" android:background="#F44336" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="#F44336" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="1" android:background="#F44336" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="50dp" android:layout_weight="1" android:background="#F44336" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:background="#F44336" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="15dp" android:layout_weight="1" android:background="#F44336" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="45dp" android:layout_weight="1" android:background="#F44336" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="25dp" android:layout_weight="1" android:background="#F44336"/>
-                </LinearLayout>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+            android:orientation="horizontal"
+            android:background="@drawable/background_section"
+            android:padding="16dp">
 
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/card_overlay"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp"
-            android:layout_marginBottom="12dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/bar_ic_inventory" app:tint="#FFEB3B" android:layout_marginEnd="8dp"/>
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Study" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
-                    <TextView android:id="@+id/tvStudyTimeCard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0h 0m" android:textColor="@color/white"/>
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="bottom" android:layout_marginTop="8dp">
-                    <View android:layout_width="0dp" android:layout_height="35dp" android:layout_weight="1" android:background="#FFEB3B" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="20dp" android:layout_weight="1" android:background="#FFEB3B" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="55dp" android:layout_weight="1" android:background="#FFEB3B" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="1" android:background="#FFEB3B" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="#FFEB3B" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="25dp" android:layout_weight="1" android:background="#FFEB3B" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="15dp" android:layout_weight="1" android:background="#FFEB3B" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="45dp" android:layout_weight="1" android:background="#FFEB3B"/>
-                </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvGymTimeSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0m" android:textColor="@color/white" android:textSize="18sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Gym" android:textColor="#BFCAD6" android:textSize="12sp"/>
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2B2F3A" android:layout_marginHorizontal="16dp"/>
 
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/card_overlay"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp"
-            android:layout_marginBottom="12dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/bar_ic_inventory" app:tint="#2196F3" android:layout_marginEnd="8dp"/>
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Bedroom" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
-                    <TextView android:id="@+id/tvBedroomTimeCard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0h 0m" android:textColor="@color/white"/>
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:gravity="bottom" android:layout_marginTop="8dp">
-                    <View android:layout_width="0dp" android:layout_height="10dp" android:layout_weight="1" android:background="#2196F3" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="30dp" android:layout_weight="1" android:background="#2196F3" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="20dp" android:layout_weight="1" android:background="#2196F3" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="50dp" android:layout_weight="1" android:background="#2196F3" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="15dp" android:layout_weight="1" android:background="#2196F3" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="#2196F3" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="25dp" android:layout_weight="1" android:background="#2196F3" android:layout_marginEnd="4dp"/>
-                    <View android:layout_width="0dp" android:layout_height="35dp" android:layout_weight="1" android:background="#2196F3"/>
-                </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvStudyTimeSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0m" android:textColor="@color/white" android:textSize="18sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Study" android:textColor="#BFCAD6" android:textSize="12sp"/>
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#2B2F3A" android:layout_marginHorizontal="16dp"/>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvBedroomTimeSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0m" android:textColor="@color/white" android:textSize="18sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bedroom" android:textColor="#BFCAD6" android:textSize="12sp"/>
+            </LinearLayout>
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>

@@ -5,19 +5,15 @@ import android.util.Patterns;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.example.myapplication.R;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
-
 import java.util.HashMap;
 import java.util.Map;
 
 public class CreateAccountActivity extends AppCompatActivity {
-
     private TextInputEditText etUsername, etEmail, etPassword, etConfirmPassword;
     private Button btnCreateAccount;
     private FirebaseAuth mAuth;
@@ -32,9 +28,9 @@ public class CreateAccountActivity extends AppCompatActivity {
         db    = FirebaseFirestore.getInstance();
 
         bindViews();
+
         setupListeners();
     }
-
     private void bindViews() {
         etUsername        = findViewById(R.id.etUsername);
         etEmail           = findViewById(R.id.etEmail);
@@ -45,7 +41,6 @@ public class CreateAccountActivity extends AppCompatActivity {
         TextView tvGoLogin = findViewById(R.id.tvGoLogin);
         tvGoLogin.setOnClickListener(v -> finish());
     }
-
     private void setupListeners() {
         btnCreateAccount.setOnClickListener(v -> attemptCreate());
     }
@@ -108,7 +103,6 @@ public class CreateAccountActivity extends AppCompatActivity {
         btnCreateAccount.setEnabled(!loading);
         btnCreateAccount.setText(loading ? "Creating..." : getString(R.string.create_account));
     }
-
     private String get(TextInputEditText et) {
         return et.getText() == null ? "" : et.getText().toString().trim();
     }

@@ -42,7 +42,7 @@ public class InviteActivity extends BaseActivity {
 
     // Views
     private LinearLayout layoutLobby, participantsContainer;
-    private View layoutRoom; // بنستخدم View عشان هو include
+    private View layoutRoom;
     private TextView tvRoomCodeDisplay;
     private EditText etRoomCode, etChatMessage;
     private MaterialButton btnCoopTimer;
@@ -50,7 +50,7 @@ public class InviteActivity extends BaseActivity {
     // Data
     private FirebaseFirestore db;
     private String currentUsername = "Unknown";
-    private int currentAvatarId = R.drawable.profile_pic; // الصورة الافتراضية
+    private int currentAvatarId = R.drawable.profile_pic;
     private String currentRoomId = null;
 
     private RecyclerView recyclerChat;
@@ -138,10 +138,13 @@ public class InviteActivity extends BaseActivity {
     }
 
     private void leaveRoom() {
-        if (currentRoomId != null) {
+        String uid = FirestoreHelper.getCurrentUid();
+        if (currentRoomId != null && uid != null) {
             db.collection("rooms").document(currentRoomId)
-                    .collection("participants").document(FirestoreHelper.getCurrentUid())
-                    .delete();
+                    .collection("participants").document(uid)
+                    .delete()
+            .addOnFailureListener(e -> {
+            });
         }
         if (roomListener != null) roomListener.remove();
         if (chatListener != null) chatListener.remove();
@@ -264,11 +267,9 @@ public class InviteActivity extends BaseActivity {
                 else if (reward == 22) timeToAdd = 45 * 60 * 1000L;
                 else if (reward == 30) timeToAdd = 60 * 60 * 1000L;
 
-                // تحديث وقت المذاكرة فقط
                 FirestoreHelper.incrementUserField("time_study", timeToAdd, null);
 
                 updateMyStatus("Active");
-                // ... باقي الكود
 
 
                 btnCoopTimer.postDelayed(() -> {
@@ -279,9 +280,8 @@ public class InviteActivity extends BaseActivity {
         });
     }
 
-    // ================== Helpers (والدالة الناقصة) ==================
+    // ================== Helpers ==================
 
-    // دي الدالة اللي كانت ناقصة عندك في الصورة وعاملة Error
     private void updateMyStatus(String status) {
         if (currentRoomId == null) return;
         Map<String, Object> data = new HashMap<>();
@@ -337,7 +337,7 @@ public class InviteActivity extends BaseActivity {
                 });
     }
 
-    private void checkExistingRoom() { /* ... نفس القديم ... */ }
+    private void checkExistingRoom() {  }
     private void sendMessage() {
         String txt = etChatMessage.getText().toString().trim();
         if (txt.isEmpty() || currentRoomId == null) return;

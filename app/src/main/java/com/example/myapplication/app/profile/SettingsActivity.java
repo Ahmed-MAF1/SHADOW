@@ -72,30 +72,20 @@ public class SettingsActivity extends BaseActivity {
 
     private void saveProfile() {
         String newName = etEditUsername.getText().toString().trim();
-
-// 2. اتأكد إنه مش فاضي (دي كانت وظيفة updateUsername القديمة)
         if (newName.isEmpty()) {
             etEditUsername.setError("Name cannot be empty");
             return;
         }
-
-// 3. استخدم الجوكر (updateUserField) وحدد إننا هنغير الـ "username"
         FirestoreHelper.updateUserField("username", newName, new FirestoreHelper.SimpleCallback() {
             @Override
             public void onComplete() {
                 Toast.makeText(SettingsActivity.this, "Username updated!", Toast.LENGTH_SHORT).show();
             }
-
             @Override
             public void onError(String message) {
                 Toast.makeText(SettingsActivity.this, "Error: " + message, Toast.LENGTH_SHORT).show();
             }
         });
-    }
-
-    private void resetSaveButton() {
-        btnSaveProfile.setEnabled(true);
-        btnSaveProfile.setText("Save Changes");
     }
 
     private void logout() {

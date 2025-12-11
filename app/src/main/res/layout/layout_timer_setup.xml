@@ -96,7 +96,14 @@
             android:textStyle="bold"
             app:cornerRadius="12dp"
             app:backgroundTint="#4CAF50"
-            android:textColor="@color/white"/>
+            android:textColor="@color/white"
+            android:layout_marginBottom="16dp"/> <TextView
+        android:id="@+id/tvDismiss"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Close Menu"
+        android:textColor="#BFCAD6"
+        android:layout_marginTop="8dp"/>
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

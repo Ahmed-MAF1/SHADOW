@@ -88,12 +88,10 @@ public class LoginActivity extends AppCompatActivity {
         CharSequence s = editText.getText();
         return s == null ? "" : s.toString().trim();
     }
-
     private void setLoggingIn(boolean loggingIn) {
         btnLogin.setEnabled(!loggingIn);
         btnLogin.setText(loggingIn ? "Logging in..." : getString(R.string.log_in));
     }
-
     private void goToMain() {
         startActivity(new Intent(this, MainActivity.class));
         finish();

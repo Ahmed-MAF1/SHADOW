@@ -72,19 +72,16 @@
 
         <LinearLayout
 
-            android:layout_width="wrap_content"
-
+            android:id="@+id/btnGoProfile" android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-
             android:orientation="horizontal"
-
             android:gravity="center_vertical"
-
             android:padding="12dp"
-
             android:background="@drawable/bar_background"
-
-            android:layout_marginStart="12dp">
+            android:layout_marginStart="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground">
 
 
 
@@ -133,6 +130,7 @@
 
 
         <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
 
         <!-- coins area-->
 
